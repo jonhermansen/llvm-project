@@ -116,6 +116,30 @@ set(TARGET_LIBC_ENTRYPOINTS
     libc.src.wctype.iswprint
     libc.src.wctype.iswctype
     libc.src.wctype.wctype
+
+    # fcntl.h entrypoints
+    libc.src.fcntl.fcntl
+    libc.src.fcntl.open
+
+    # sys/stat.h entrypoints
+    libc.src.sys.stat.fstat
+    libc.src.sys.stat.stat
+
+    # sys/wait.h entrypoints
+    libc.src.sys.wait.waitpid
+
+    # unistd.h entrypoints
+    libc.src.unistd._exit
+    libc.src.unistd.chdir
+    libc.src.unistd.close
+    libc.src.unistd.dup
+    libc.src.unistd.dup2
+    libc.src.unistd.execve
+    libc.src.unistd.fork
+    libc.src.unistd.lseek
+    libc.src.unistd.pipe
+    libc.src.unistd.read
+    libc.src.unistd.write
 )
 
 if(LLVM_LIBC_FULL_BUILD)
@@ -123,8 +147,6 @@ if(LLVM_LIBC_FULL_BUILD)
     # setjmp.h entrypoints
     libc.src.setjmp.longjmp
     libc.src.setjmp.setjmp
-    libc.src.setjmp.siglongjmp
-    libc.src.setjmp.sigsetjmp
     libc.src.stdlib._Exit
   )
 endif()

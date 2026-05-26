@@ -17,6 +17,9 @@ set(TARGET_LIBC_ENTRYPOINTS
     libc.src.ctype.tolower
     libc.src.ctype.toupper
 
+    # errno.h entrypoints
+    libc.src.errno.errno
+
     # search.h entrypoints
     libc.src.search.lfind
 
@@ -94,6 +97,30 @@ set(TARGET_LIBC_ENTRYPOINTS
     libc.src.stdlib.calloc
     libc.src.stdlib.realloc
     libc.src.stdlib.free
+
+    # fcntl.h entrypoints
+    libc.src.fcntl.fcntl
+    libc.src.fcntl.open
+
+    # sys/stat.h entrypoints
+    libc.src.sys.stat.fstat
+    libc.src.sys.stat.stat
+
+    # sys/wait.h entrypoints
+    libc.src.sys.wait.waitpid
+
+    # unistd.h entrypoints
+    libc.src.unistd._exit
+    libc.src.unistd.chdir
+    libc.src.unistd.close
+    libc.src.unistd.dup
+    libc.src.unistd.dup2
+    libc.src.unistd.execve
+    libc.src.unistd.fork
+    libc.src.unistd.lseek
+    libc.src.unistd.pipe
+    libc.src.unistd.read
+    libc.src.unistd.write
 )
 
 set(TARGET_LIBM_ENTRYPOINTS

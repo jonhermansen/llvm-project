@@ -16,6 +16,8 @@
 
 #ifdef LIBC_TARGET_ARCH_IS_ANY_ARM
 #include "aarch64/syscall.h"
+#elif defined(LIBC_TARGET_ARCH_IS_X86_64)
+#include "x86_64/syscall.h"
 #else
 #error "Unsupported architecture"
 #endif

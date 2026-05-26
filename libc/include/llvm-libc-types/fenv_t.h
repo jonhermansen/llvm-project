@@ -9,7 +9,12 @@
 #ifndef LLVM_LIBC_TYPES_FENV_T_H
 #define LLVM_LIBC_TYPES_FENV_T_H
 
-#ifdef __aarch64__
+#if defined(__aarch64__) && defined(__APPLE__)
+typedef struct {
+  unsigned char __status_word[8];
+  unsigned char __control_word[8];
+} fenv_t;
+#elif defined(__aarch64__)
 typedef struct {
   unsigned char __control_word[4];
   unsigned char __status_word[4];

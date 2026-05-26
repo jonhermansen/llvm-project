@@ -42,8 +42,17 @@
 #define REGISTER_CONSTRAINT_5 REGISTER_CONSTRAINT_4, "r"(x4)
 #define REGISTER_CONSTRAINT_6 REGISTER_CONSTRAINT_5, "r"(x5)
 
+// On Darwin, the carry flag signals a syscall error: if set, x0 holds the
+// errno (positive).  Negate it so callers can use the Linux convention
+// (negative return = error, -ret = errno).
 #define SYSCALL_INSTR(input_constraint)                                        \
-  LIBC_INLINE_ASM("svc 0x80" : "=r"(x0) : input_constraint : "memory", "cc")
+  LIBC_INLINE_ASM("svc 0x80\n"                                                \
+                   "b.cc 1f\n"                                                 \
+                   "neg x0, x0\n"                                              \
+                   "1:"                                                        \
+                   : "=r"(x0)                                                  \
+                   : input_constraint                                          \
+                   : "memory", "cc")
 
 namespace LIBC_NAMESPACE_DECL {
 

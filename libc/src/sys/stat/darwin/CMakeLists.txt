@@ -1,0 +1,23 @@
+add_entrypoint_object(
+  stat
+  SRCS
+    stat.cpp
+  HDRS
+    ../stat.h
+  DEPENDS
+    libc.hdr.types.struct_stat
+    libc.src.__support.OSUtil.osutil
+    libc.src.errno.errno
+)
+
+add_entrypoint_object(
+  fstat
+  SRCS
+    fstat.cpp
+  HDRS
+    ../fstat.h
+  DEPENDS
+    libc.hdr.types.struct_stat
+    libc.src.__support.OSUtil.osutil
+    libc.src.errno.errno
+)
