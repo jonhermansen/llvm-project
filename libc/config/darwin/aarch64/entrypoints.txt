@@ -136,10 +136,15 @@ set(TARGET_LIBC_ENTRYPOINTS
     libc.src.unistd.dup2
     libc.src.unistd.execve
     libc.src.unistd.fork
+    libc.src.unistd.getpid
     libc.src.unistd.lseek
     libc.src.unistd.pipe
     libc.src.unistd.read
     libc.src.unistd.write
+
+    # time.h entrypoints
+    libc.src.time.nanosleep
+    libc.src.time.gettimeofday
 )
 
 if(LLVM_LIBC_FULL_BUILD)

@@ -54,6 +54,17 @@ add_entrypoint_object(
 )
 
 add_entrypoint_object(
+  getpid
+  SRCS
+    getpid.cpp
+  HDRS
+    ../getpid.h
+  DEPENDS
+    libc.hdr.types.pid_t
+    libc.src.__support.OSUtil.osutil
+)
+
+add_entrypoint_object(
   fork
   SRCS
     fork.cpp
