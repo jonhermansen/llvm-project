@@ -1,0 +1,12 @@
+add_entrypoint_object(
+  getdirentries64
+  SRCS
+    getdirentries64.cpp
+  HDRS
+    ../getdirentries64.h
+  DEPENDS
+    libc.hdr.types.off_t
+    libc.hdr.types.ssize_t
+    libc.src.__support.OSUtil.osutil
+    libc.src.errno.errno
+)

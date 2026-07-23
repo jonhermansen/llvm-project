@@ -44,6 +44,8 @@
             "-DLLVM_ENABLE_LLD=ON"
             "-DCMAKE_BUILD_TYPE=Release"
             "-DLIBC_CONF_ERRNO_MODE=LIBC_ERRNO_MODE_SHARED"
+            "-DCMAKE_C_FLAGS=-fno-stack-protector"
+            "-DCMAKE_CXX_FLAGS=-fno-stack-protector"
           ];
 
           buildFlags = [ "libc" ];
@@ -57,13 +59,13 @@
           '';
         };
 
-      mkInit = pkgs: targetName: targetCfg: libc:
+      mkShell = pkgs: targetName: targetCfg: libc:
         let
           llvm = pkgs.llvmPackages_21;
           clangUnwrapped = llvm.clang-unwrapped;
         in
         pkgs.stdenv.mkDerivation {
-          pname = "init-${targetName}";
+          pname = "shell-${targetName}";
           version = "0.1";
           src = ./libc/test-harness;
 
@@ -73,12 +75,12 @@
             ${clangUnwrapped}/bin/clang -target ${targetCfg.triple} \
               -nostdlib -ffreestanding -fno-stack-protector -fuse-ld=lld \
               -Wl,-e,_start \
-              -o init init.c ${libc}/lib/libc.a
+              -o shell shell.c ${libc}/lib/libc.a
           '';
 
           installPhase = ''
             mkdir -p $out/bin
-            cp init $out/bin/init-${targetName}
+            cp shell $out/bin/shell-${targetName}
           '';
         };
     in
@@ -87,20 +89,20 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           libcs = lib.mapAttrs (name: cfg: mkLibc pkgs name cfg) darwinTargets;
-          inits = lib.mapAttrs (name: cfg: mkInit pkgs name cfg libcs.${name}) darwinTargets;
+          shells = lib.mapAttrs (name: cfg: mkShell pkgs name cfg libcs.${name}) darwinTargets;
         in
-        libcs // (lib.mapAttrs' (name: drv: lib.nameValuePair "init-${name}" drv) inits)
+        libcs // (lib.mapAttrs' (name: drv: lib.nameValuePair "shell-${name}" drv) shells)
         // { default = libcs.aarch64-darwin; }
       );
 
       apps = lib.genAttrs [ "aarch64-darwin" "x86_64-darwin" ] (system:
         let
-          init = self.packages.${system}."init-${system}";
+          shell = self.packages.${system}."shell-${system}";
         in
         {
           default = {
             type = "app";
-            program = "${init}/bin/init-${system}";
+            program = "${shell}/bin/shell-${system}";
           };
         }
       );

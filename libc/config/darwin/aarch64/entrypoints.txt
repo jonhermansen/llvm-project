@@ -145,6 +145,9 @@ set(TARGET_LIBC_ENTRYPOINTS
     # time.h entrypoints
     libc.src.time.nanosleep
     libc.src.time.gettimeofday
+
+    # dirent.h entrypoints
+    libc.src.dirent.getdirentries64
 )
 
 if(LLVM_LIBC_FULL_BUILD)
